@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Comment Picker – Pick a Random Winner</title>
+  <meta name="description" content="Use our YouTube Comment Picker to choose a random winner from YouTube comments. Filter comments, find entries, and select giveaway winners with a simple workflow.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="TheYTCommentFinder">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YouTube Comment Picker – Pick a Random Comment Winner">
+  <meta property="og:description" content="A simple guide and direct link to the YouTube Comment Picker by TheYTCommentFinder.">
+  <meta property="og:url" content="https://youtube-comment-picker.github.io/">
+  <meta property="og:site_name" content="youtube-comment-picker">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f9fc; --surface:#ffffff; --ink:#101828; --muted:#667085;
+      --line:#e4e7ec; --primary:#ff3040; --primary-dark:#d91f2e;
+      --navy:#0f172a; --soft:#fff1f2; --success:#067647;
+      --shadow:0 18px 50px rgba(15,23,42,.08); --radius:22px;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+    a{color:inherit}
+    .container{width:min(calc(100% - 40px),var(--max));margin:auto}
+    .topbar{background:var(--navy);color:#fff;font-size:13px;text-align:center;padding:9px 16px}
+    header{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .brand{font-weight:800;text-decoration:none;letter-spacing:-.04em;font-size:20px}
+    .brand span{color:var(--primary)}
+    nav{display:flex;align-items:center;gap:25px}
+    nav a{text-decoration:none;color:#475467;font-size:14px;font-weight:600}
+    nav a:hover{color:var(--primary)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:700;border-radius:12px;padding:13px 19px;transition:.2s ease;border:1px solid transparent}
+    .btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(255,48,64,.2)}
+    .btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px)}
+    .btn-light{background:#fff;color:var(--ink);border-color:var(--line)}
+    .hero{padding:86px 0 70px;background:radial-gradient(circle at 85% 20%,#ffe5e8 0,transparent 32%),linear-gradient(180deg,#fff 0,#f7f9fc 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:55px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--soft);color:#c81e2d;border:1px solid #ffd2d6;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    h1{font-size:clamp(42px,5vw,66px);line-height:1.03;letter-spacing:-.055em;margin:20px 0 20px;max-width:760px}
+    .hero p{font-size:18px;color:#475467;max-width:670px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .trust-row{display:flex;gap:20px;flex-wrap:wrap;margin-top:27px;color:#667085;font-size:13px}
+    .trust-row strong{color:#344054}
+    .hero-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+    .mock-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+    .dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:#d0d5dd}
+    .mock-label{font-size:12px;font-weight:700;color:#667085}
+    .mock-input{border:1px solid #d0d5dd;border-radius:12px;padding:14px;background:#f9fafb;color:#98a2b3;font-size:13px;margin-bottom:12px}
+    .mock-filter{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .mini{border:1px solid var(--line);padding:13px;border-radius:12px;font-size:12px;color:#667085}
+    .winner{margin-top:16px;background:#fff5f5;border:1px solid #ffd6da;border-radius:16px;padding:17px}
+    .winner small{color:#c81e2d;font-weight:800}.winner strong{display:block;margin-top:3px}
+    section{padding:82px 0}
+    .section-head{max-width:730px;margin-bottom:40px}
+    .section-head h2{font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.04em;margin:0 0 14px}
+    .section-head p{margin:0;color:var(--muted);font-size:17px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:27px;box-shadow:0 8px 30px rgba(15,23,42,.035)}
+    .icon{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--primary);font-weight:800;margin-bottom:18px}
+    .card h3{font-size:19px;margin:0 0 8px;letter-spacing:-.02em}.card p{color:var(--muted);font-size:14px;margin:0}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+    .number{font-size:12px;font-weight:800;color:var(--primary);margin-bottom:14px}
+    .step h3{margin:0 0 8px;font-size:20px}.step p{margin:0;color:var(--muted);font-size:14px}
+    .band{background:var(--navy);color:#fff}.band .section-head p{color:#b8c1d1}
+    .band .card{background:#172238;border-color:#2b3850}.band .card p{color:#b8c1d1}.band .card h3{color:#fff}
+    .content{max-width:850px}.content h2{font-size:34px;line-height:1.2;letter-spacing:-.035em;margin:0 0 17px}.content h3{font-size:22px;margin:35px 0 9px}.content p,.content li{color:#475467;font-size:16px}.content ul{padding-left:22px}
+    .notice{border-left:4px solid var(--primary);background:#fff5f6;padding:18px 20px;border-radius:0 14px 14px 0;margin:26px 0;color:#475467}
+    .checklist{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:25px}.check{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;color:#475467}.check b{display:block;color:#101828;margin-bottom:3px}
+    .faq{max-width:850px}.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:11px;padding:19px 21px}.faq summary{cursor:pointer;font-weight:700}.faq p{color:var(--muted);font-size:14px;margin:13px 0 0}
+    .cta{background:linear-gradient(135deg,#fff0f2,#fff);border:1px solid #ffd5d9;border-radius:28px;padding:55px;text-align:center}.cta h2{font-size:40px;line-height:1.1;letter-spacing:-.04em;margin:0 0 12px}.cta p{color:var(--muted);max-width:650px;margin:0 auto 25px}
+    footer{background:#0b1220;color:#aab4c4;padding:45px 0 25px}.footer-grid{display:flex;justify-content:space-between;gap:30px}.footer-brand{color:#fff;font-weight:800}.footer-links{display:flex;gap:20px;flex-wrap:wrap}.footer-links a{font-size:13px;text-decoration:none}.footer-bottom{border-top:1px solid #273247;margin-top:28px;padding-top:20px;font-size:12px}
+    @media(max-width:850px){nav{display:none}.hero-grid{grid-template-columns:1fr}.cards,.steps{grid-template-columns:1fr}.hero{padding-top:60px}.checklist{grid-template-columns:1fr}}
+    @media(max-width:560px){.container{width:min(calc(100% - 28px),var(--max))}.nav{height:62px}.hero{padding:52px 0}.hero p{font-size:16px}.hero-actions .btn{width:100%}section{padding:60px 0}.cta{padding:35px 22px}.cta h2{font-size:30px}.footer-grid{flex-direction:column}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"YouTube Comment Picker",
+    "applicationCategory":"UtilitiesApplication",
+    "operatingSystem":"Web",
+    "description":"A web-based YouTube comment picker for selecting random giveaway winners from YouTube comments.",
+    "url":"https://youtube-comment-picker.github.io/",
+    "publisher":{"@type":"Organization","name":"youtube-comment-picker","url":"https://youtube-comment-picker.github.io/"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"What is a YouTube Comment Picker?","acceptedAnswer":{"@type":"Answer","text":"A YouTube Comment Picker is a tool that helps you choose a comment or giveaway winner from entries posted under a YouTube video."}},
+      {"@type":"Question","name":"How do I use the YouTube Comment Picker?","acceptedAnswer":{"@type":"Answer","text":"Open the linked picker, provide the relevant YouTube video information, review the available comments and filters, then run the selection when you are ready to choose a winner."}},
+      {"@type":"Question","name":"Can I use a comment picker for a YouTube giveaway?","acceptedAnswer":{"@type":"Answer","text":"Yes. A comment picker can make a giveaway easier to organize by selecting an entry at random instead of asking the host to choose manually."}},
+      {"@type":"Question","name":"Is the picker made by YouTube?","acceptedAnswer":{"@type":"Answer","text":"No. The picker is an independent tool associated with TheYTCommentFinder and is not an official YouTube product."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+ 
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="https://theytcommentfinder.com/">The<span>YT</span>CommentFinder</a>
+      <nav aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#guide">Guide</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="https://theytcommentfinder.com/youtube-comment-picker">Open Picker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Simple giveaway selection</span>
+          <h1>YouTube Comment Picker for Fast, Fair Giveaway Entries</h1>
+          <p>Choose a random winner using YouTube Comment Picker tool from YouTube comments without turning your giveaway into a spreadsheet project. Use the dedicated picker from TheYTCommentFinder to review entries, apply useful filters, and make your selection in a straightforward workflow.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://theytcommentfinder.com/youtube-comment-picker">Use the YouTube Comment Picker →</a>
+            <a class="btn btn-light" href="#guide">Read the guide</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ Browser-based workflow</span>
+            <span>✓ Useful comment filters</span>
+            <span>✓ Built for giveaways</span>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Illustration of a comment picker interface">
+          <div class="mock-top"><div class="dots"><i></i><i></i><i></i></div><span class="mock-label">COMMENT PICKER</span></div>
+          <div class="mock-input">Paste your YouTube video URL</div>
+          <div class="mock-filter"><div class="mini">Keyword filter</div><div class="mini">Username filter</div><div class="mini">Date range</div><div class="mini">Eligible entries</div></div>
+          <div class="winner"><small>SELECTED ENTRY</small><strong>Random winner selected</strong><span>Review the result before announcing it.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why use a YouTube Comment Picker?</h2>
+          <p>When a video receives hundreds or thousands of comments, choosing a giveaway winner manually can be slow and difficult to explain. A dedicated picker gives you a cleaner process.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="icon">01</div><h3>Random selection</h3><p>Instead of scrolling through a long comment section and choosing based on what catches your eye, use a random selection process for eligible entries.</p></article>
+          <article class="card"><div class="icon">02</div><h3>Useful filters</h3><p>Filters can help you narrow entries by details such as keywords, usernames, or dates when your giveaway rules require a more specific pool.</p></article>
+          <article class="card"><div class="icon">03</div><h3>Simple workflow</h3><p>The goal is to keep the process understandable: provide the video, review the available entries, and select the winner when everything looks ready.</p></article>
+          <article class="card"><div class="icon">04</div><h3>Less manual work</h3><p>You do not have to copy comment after comment into a separate list just to make a basic random choice.</p></article>
+          <article class="card"><div class="icon">05</div><h3>Giveaway friendly</h3><p>Whether you run a small creator giveaway or a larger community promotion, a dedicated picker can make the winner-selection step easier to manage.</p></article>
+          <article class="card"><div class="icon">06</div><h3>Review before announcing</h3><p>A random result is only one part of a responsible giveaway. Check that the selected entry meets your published rules before you announce the winner.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2>How the YouTube Comment Picker works</h2>
+          <p>A good giveaway workflow should be easy to follow even when you are running your first promotion.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="number">STEP 01</div><h3>Open the picker</h3><p>Go to the dedicated YouTube Comment Picker and start with the video you want to use for your giveaway.</p></article>
+          <article class="step"><div class="number">STEP 02</div><h3>Prepare the entries</h3><p>Use the available options to narrow the comment pool when your rules require a keyword, username, date, or other entry condition.</p></article>
+          <article class="step"><div class="number">STEP 03</div><h3>Pick and verify</h3><p>Run the random selection, inspect the selected comment, and confirm that the person has followed your giveaway requirements.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide">
+      <div class="container">
+        <div class="content">
+          <div class="section-head">
+            <h2>YouTube Comment Picker guide: how to run a cleaner giveaway</h2>
+            <p>The picker can handle the selection step, but a fair giveaway starts before you press the pick button.</p>
+          </div>
+
+          <h3>1. Write clear giveaway rules first</h3>
+          <p>Before collecting entries, decide exactly what someone needs to do to qualify. A simple rule might ask viewers to leave a comment under a particular video. Another promotion may require a specific word, answer, username condition, or entry period. Whatever the requirement is, write it in plain language and keep the final selection process consistent with those rules.</p>
+          <p>Clear rules help both sides. Participants know what is expected, while the channel owner has a straightforward way to check the selected entry. If a prize has an age, location, eligibility, or deadline restriction, state that before the giveaway begins rather than introducing a new requirement after a winner has been selected.</p>
+
+          <h3>2. Use the right video</h3>
+          <p>Double-check the YouTube video before starting. This sounds obvious, but it is easy to paste the URL of a related upload when a channel has several videos with similar titles. Checking the title and video details first can prevent an unnecessary restart.</p>
+
+          <h3>3. Decide whether you need filters</h3>
+          <p>Not every giveaway needs filtering. If your rule is simply “leave a comment to enter,” a broad pool may be all you need. Filters become useful when the promotion has a specific condition. For example, you might want to find entries containing a particular keyword or review comments from a defined period.</p>
+          <p>Filters should match the rules you published. Avoid adding a filter simply because it makes the final result look better. The objective is to apply the same reasonable standard to the entire entry pool.</p>
+
+          <div class="notice"><strong>Fairness tip:</strong> Decide your eligibility rules before selecting the winner. If the first selected entry does not qualify, document why and apply the same rule when choosing the next eligible entry.</div>
+
+          <h3>4. Select the winner randomly</h3>
+          <p>Once your eligible comment pool is ready, use the YouTube Comment Picker to make the random selection. Random selection is useful because it removes the need to choose a comment based on its position in the list, how interesting it looks, or when you happened to see it.</p>
+          <p>Random does not mean “automatically valid.” A selected comment still needs to be checked against your giveaway terms. If your promotion requires a particular answer or keyword, verify it. If the winner must complete another step after selection, explain that clearly in your rules.</p>
+
+          <h3>5. Verify before announcing</h3>
+          <p>This is an important step that is sometimes skipped. Look at the selected comment and compare it with the eligibility requirements. If the entry qualifies, save the information you need for your announcement. If it does not, follow the replacement-winner procedure you published.</p>
+          <p>For a public giveaway, it is also helpful to keep a simple record of the selection date, the video used, the rules applied, and the selected entry. You do not need a complicated system for a small promotion; a basic record can make the process easier to explain later.</p>
+
+          <h3>6. Announce the result responsibly</h3>
+          <p>When you announce a winner, share only the information that is appropriate for your audience and your giveaway rules. A YouTube username and the relevant public comment may be enough to identify the winning entry. Avoid publishing private contact information or other personal details that are not needed for the announcement.</p>
+
+          <h3>7. Keep the process repeatable</h3>
+          <p>If you run regular giveaways, create a repeatable checklist. Using the same basic process each time reduces mistakes and gives your audience confidence that each promotion is handled in a consistent way.</p>
+
+          <div class="checklist">
+            <div class="check"><b>Before the giveaway</b>Write eligibility rules, dates, prize details, and the entry requirement.</div>
+            <div class="check"><b>Before picking</b>Confirm the correct video and decide which filters, if any, match your rules.</div>
+            <div class="check"><b>After picking</b>Review the selected comment and verify every eligibility condition.</div>
+            <div class="check"><b>After announcing</b>Keep a simple record of the result and follow your stated prize-delivery process.</div>
+          </div>
+
+          <h3>Who can benefit from a YouTube Comment Picker?</h3>
+          <p>Creators are the most obvious users, but the use cases are broader. A small channel might use a picker for a subscriber milestone giveaway. A business could use comments as entries for a promotional campaign. A community manager may want to select a participant for a simple reward. Even when the audience is relatively small, random selection can be more convenient than manually scanning every entry.</p>
+          <p>The important part is matching the tool to the promotion. A comment picker does not replace good giveaway planning, moderation, eligibility checks, or communication. It simply makes one part of the process—selecting an entry—more manageable.</p>
+
+          <h3>What makes a giveaway feel fair?</h3>
+          <p>People usually care about more than the final name on the screen. They want to understand how the winner was chosen. A transparent process starts with rules that are visible before entries are collected. It continues with consistent eligibility checks and a selection method that does not depend on personal preference.</p>
+          <p>For that reason, a YouTube Comment Picker is best treated as part of a larger process rather than a magic “fairness” button. The tool can help with random selection, but the organizer remains responsible for defining the rules, checking the result, and communicating the outcome honestly.</p>
+
+          <h3>Important note about YouTube</h3>
+          <p>The YouTube Comment Picker linked on this page is an independent web tool. It is not an official YouTube product, and YouTube does not endorse or sponsor this page. You should review the current YouTube terms, policies, and any applicable laws or promotional requirements before running a giveaway.</p>
+          <p>Policies and platform features can change. If your promotion is commercial, involves a valuable prize, or has location-specific eligibility requirements, consider getting appropriate legal or professional advice instead of relying on a general online guide.</p>
+
+          <h3>Why this page focuses on the selection process</h3>
+          <p>A useful tool page should answer practical questions before sending someone to a button. That is why this guide explains the workflow, eligibility checks, filters, verification, and announcement process rather than simply repeating that the picker is “fast” or “easy.” The purpose is to help creators understand when a comment picker is useful and how to use one responsibly.</p>
+
+          <h3>Ready to pick a winner?</h3>
+          <p>When your rules are ready and your video is confirmed, you can open the dedicated tool below. The actual comment-selection interface is hosted on TheYTCommentFinder, so this landing page stays focused on explaining the process while the tool handles the interactive part.</p>
+          <p><a class="btn btn-primary" href="https://theytcommentfinder.com/youtube-comment-picker">Open YouTube Comment Picker →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently asked questions</h2>
+          <p>Quick answers to common questions about choosing giveaway winners from YouTube comments.</p>
+        </div>
+        <div class="faq">
+          <details><summary>What is a YouTube Comment Picker?</summary><p>A YouTube Comment Picker is a web tool that helps you select a comment or giveaway winner from entries posted under a YouTube video. It can be useful when a video has more comments than you can reasonably review manually.</p></details>
+          <details><summary>How do I use the YouTube Comment Picker?</summary><p>Open the dedicated picker, provide the relevant YouTube video information, review the available entries and filters, and run the selection when your giveaway pool is ready. Always verify that the selected entry meets your published rules.</p></details>
+          <details><summary>Can I use a comment picker for a YouTube giveaway?</summary><p>Yes. A comment picker can simplify the winner-selection part of a giveaway. Your giveaway should still have clear rules, an eligibility process, and a method for handling entries that do not qualify.</p></details>
+          <details><summary>Should every comment be eligible?</summary><p>That depends on the rules of your promotion. If every comment is an entry, use a broad selection pool. If your rules require a keyword, date, username, or another condition, use the appropriate filtering and verification process.</p></details>
+          <details><summary>What if the selected comment does not qualify?</summary><p>Follow the replacement procedure stated in your giveaway rules. Check the reason for ineligibility and apply the same standard consistently when selecting another eligible entry.</p></details>
+          <details><summary>Is this an official YouTube tool?</summary><p>No. The tool and this landing page are independent and are not affiliated with, sponsored by, or endorsed by YouTube.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <h2>Make your next giveaway easier to manage.</h2>
+          <p>Set clear rules, prepare your eligible entries, select a winner randomly, and verify the result before you announce it.</p>
+          <a class="btn btn-primary" href="https://theytcommentfinder.com/youtube-comment-picker">Use the YouTube Comment Picker</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-brand">TheYTCommentFinder</div><div style="font-size:13px;margin-top:6px">Tools and guides for working with YouTube comments.</div></div>
+        <div class="footer-links">
+          <a href="https://theytcommentfinder.com/">Main Site</a>
+          <a href="https://theytcommentfinder.com/youtube-comment-picker">Comment Picker</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 TheYTCommentFinder. This site is independent and is not affiliated with or endorsed by YouTube.</div>
+    </div>
+  </footer>
+</body>
+</html>
